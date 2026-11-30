@@ -1,5 +1,6 @@
 brew "dnsmasq"
 brew "pv"
+brew "s5cmd"
 brew "shellcheck"
 
 if OS.mac?
