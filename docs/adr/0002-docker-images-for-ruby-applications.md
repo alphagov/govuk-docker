@@ -70,7 +70,7 @@ code and for this code to be modified without requiring an image rebuild. Using
 this broad directory allows projects to access other projects when necessary
 which assists working with [local versions of Gems][local-gems].
 
-[docker-rails]: https://docs.docker.com/compose/rails/
+[docker-rails]: https://docs.docker.com/compose/gettingstarted/
 [base-dockerfile]: https://github.com/alphagov/govuk-docker/blob/b2fb90dd62a7579976cc3adaa9c783cd92cbd7e7/Dockerfile.govuk-base
 [whitehall-dockerfile]: https://github.com/alphagov/govuk-docker/blob/b2fb90dd62a7579976cc3adaa9c783cd92cbd7e7/projects/whitehall/Dockerfile
 [home-volume]: https://github.com/alphagov/govuk-docker/blob/b2fb90dd62a7579976cc3adaa9c783cd92cbd7e7/docker-compose.yml#L4
