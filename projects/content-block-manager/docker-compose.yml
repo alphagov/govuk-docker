@@ -12,9 +12,9 @@ x-content-block-manager: &content-block-manager
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - content-block-manager-tmp:/govuk/content-block-manager/tmp
-    - content-block-manager-node-modules:/govuk/content-block-manager/node_modules
-  working_dir: /govuk/content-block-manager
+    - content-block-manager-tmp:/govuk/content-block-manager${GOVUK_WORKTREE_CONTENT_BLOCK_MANAGER:+/$GOVUK_WORKTREE_CONTENT_BLOCK_MANAGER}/tmp
+    - content-block-manager-node-modules:/govuk/content-block-manager${GOVUK_WORKTREE_CONTENT_BLOCK_MANAGER:+/$GOVUK_WORKTREE_CONTENT_BLOCK_MANAGER}/node_modules
+  working_dir: /govuk/content-block-manager${GOVUK_WORKTREE_CONTENT_BLOCK_MANAGER:+/$GOVUK_WORKTREE_CONTENT_BLOCK_MANAGER}
   # Mount /tmp as a tmpfs volume. This is a workaround until docker/for-linux#1015 is resolved.
   # See alphagov/govuk-docker#537 for more info.
   tmpfs: /tmp:exec

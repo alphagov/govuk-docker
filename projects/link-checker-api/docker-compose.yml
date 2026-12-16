@@ -11,8 +11,8 @@ x-link-checker-api: &link-checker-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - link-checker-api-tmp:/govuk/link-checker-api/tmp
-  working_dir: /govuk/link-checker-api
+    - link-checker-api-tmp:/govuk/link-checker-api${GOVUK_WORKTREE_LINK_CHECKER_API:+/$GOVUK_WORKTREE_LINK_CHECKER_API}/tmp
+  working_dir: /govuk/link-checker-api${GOVUK_WORKTREE_LINK_CHECKER_API:+/$GOVUK_WORKTREE_LINK_CHECKER_API}
 
 services:
   link-checker-api-lite:

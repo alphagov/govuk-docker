@@ -12,9 +12,9 @@ x-release: &release
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - release-tmp:/govuk/release/tmp
-    - release-node-modules:/govuk/release/node_modules
-  working_dir: /govuk/release
+    - release-tmp:/govuk/release${GOVUK_WORKTREE_RELEASE:+/$GOVUK_WORKTREE_RELEASE}/tmp
+    - release-node-modules:/govuk/release${GOVUK_WORKTREE_RELEASE:+/$GOVUK_WORKTREE_RELEASE}/node_modules
+  working_dir: /govuk/release${GOVUK_WORKTREE_RELEASE:+/$GOVUK_WORKTREE_RELEASE}
 
 services:
   release-lite:

@@ -11,8 +11,8 @@ x-locations-api: &locations-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - locations-api-tmp:/govuk/locations-api/tmp
-  working_dir: /govuk/locations-api
+    - locations-api-tmp:/govuk/locations-api${GOVUK_WORKTREE_LOCATIONS_API:+/$GOVUK_WORKTREE_LOCATIONS_API}/tmp
+  working_dir: /govuk/locations-api${GOVUK_WORKTREE_LOCATIONS_API:+/$GOVUK_WORKTREE_LOCATIONS_API}
 
 services:
   locations-api-lite: &locations-api-lite

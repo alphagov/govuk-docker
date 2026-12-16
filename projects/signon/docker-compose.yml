@@ -12,9 +12,9 @@ x-signon: &signon
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - signon-tmp:/govuk/signon/tmp
-    - signon-node-modules:/govuk/signon/node_modules
-  working_dir: /govuk/signon
+    - signon-tmp:/govuk/signon${GOVUK_WORKTREE_SIGNON:+/$GOVUK_WORKTREE_SIGNON}/tmp
+    - signon-node-modules:/govuk/signon${GOVUK_WORKTREE_SIGNON:+/$GOVUK_WORKTREE_SIGNON}/node_modules
+  working_dir: /govuk/signon${GOVUK_WORKTREE_SIGNON:+/$GOVUK_WORKTREE_SIGNON}
 
 services:
   signon-lite:

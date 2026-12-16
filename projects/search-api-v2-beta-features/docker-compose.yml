@@ -7,12 +7,12 @@ x-search-api-v2-beta-features: &search-api-v2-beta-features
   tty: true
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
-    - search-api-v2-beta-features-tmp:/govuk/search-api-v2-beta-features/tmp
+    - search-api-v2-beta-features-tmp:/govuk/search-api-v2-beta-features${GOVUK_WORKTREE_SEARCH_API_V2_BETA_FEATURES:+/$GOVUK_WORKTREE_SEARCH_API_V2_BETA_FEATURES}/tmp
     - root-home:/root
     # Mount the host's gcloud config directory into the container so that the app can use
     # Application Default Credentials (required to use Discovery Engine locally)
     - "~/.config/gcloud:/root/.config/gcloud:delegated"
-  working_dir: /govuk/search-api-v2-beta-features
+  working_dir: /govuk/search-api-v2-beta-features${GOVUK_WORKTREE_SEARCH_API_V2_BETA_FEATURES:+/$GOVUK_WORKTREE_SEARCH_API_V2_BETA_FEATURES}
 
 volumes:
   search-api-v2-beta-features-tmp:

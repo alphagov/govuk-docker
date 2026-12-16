@@ -12,9 +12,9 @@ x-feedback: &feedback
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - feedback-tmp:/govuk/feedback/tmp
-    - feedback-node-modules:/govuk/feedback/node_modules
-  working_dir: /govuk/feedback
+    - feedback-tmp:/govuk/feedback${GOVUK_WORKTREE_FEEDBACK:+/$GOVUK_WORKTREE_FEEDBACK}/tmp
+    - feedback-node-modules:/govuk/feedback${GOVUK_WORKTREE_FEEDBACK:+/$GOVUK_WORKTREE_FEEDBACK}/node_modules
+  working_dir: /govuk/feedback${GOVUK_WORKTREE_FEEDBACK:+/$GOVUK_WORKTREE_FEEDBACK}
 
 services:
   feedback-lite:

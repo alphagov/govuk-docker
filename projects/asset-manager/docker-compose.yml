@@ -11,8 +11,8 @@ x-asset-manager: &asset-manager
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - asset-manager-tmp:/govuk/asset-manager/tmp
-  working_dir: /govuk/asset-manager
+    - asset-manager-tmp:/govuk/asset-manager${GOVUK_WORKTREE_ASSET_MANAGER:+/$GOVUK_WORKTREE_ASSET_MANAGER}/tmp
+  working_dir: /govuk/asset-manager${GOVUK_WORKTREE_ASSET_MANAGER:+/$GOVUK_WORKTREE_ASSET_MANAGER}
   # Mount /tmp as a tmpfs volume. This is a workaround until docker/for-linux#1015 is resolved.
   # See alphagov/govuk-docker#537 for more info.
   tmpfs: /tmp:exec

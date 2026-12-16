@@ -11,8 +11,8 @@ x-authenticating-proxy: &authenticating-proxy
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - authenticating-proxy-tmp:/govuk/authenticating-proxy/tmp
-  working_dir: /govuk/authenticating-proxy
+    - authenticating-proxy-tmp:/govuk/authenticating-proxy${GOVUK_WORKTREE_AUTHENTICATING_PROXY:+/$GOVUK_WORKTREE_AUTHENTICATING_PROXY}/tmp
+  working_dir: /govuk/authenticating-proxy${GOVUK_WORKTREE_AUTHENTICATING_PROXY:+/$GOVUK_WORKTREE_AUTHENTICATING_PROXY}
 
 services:
   authenticating-proxy-lite:

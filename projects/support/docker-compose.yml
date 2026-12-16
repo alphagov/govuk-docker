@@ -12,9 +12,9 @@ x-support: &support
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - support-tmp:/govuk/support/tmp
-    - support-node-modules:/govuk/support/node_modules
-  working_dir: /govuk/support
+    - support-tmp:/govuk/support${GOVUK_WORKTREE_SUPPORT:+/$GOVUK_WORKTREE_SUPPORT}/tmp
+    - support-node-modules:/govuk/support${GOVUK_WORKTREE_SUPPORT:+/$GOVUK_WORKTREE_SUPPORT}/node_modules
+  working_dir: /govuk/support${GOVUK_WORKTREE_SUPPORT:+/$GOVUK_WORKTREE_SUPPORT}
 
 services:
   support-lite:

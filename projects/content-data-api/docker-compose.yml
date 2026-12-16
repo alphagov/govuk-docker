@@ -11,8 +11,8 @@ x-content-data-api: &content-data-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - content-data-api-tmp:/govuk/content-data-api/tmp
-  working_dir: /govuk/content-data-api
+    - content-data-api-tmp:/govuk/content-data-api${GOVUK_WORKTREE_CONTENT_DATA_API:+/$GOVUK_WORKTREE_CONTENT_DATA_API}/tmp
+  working_dir: /govuk/content-data-api${GOVUK_WORKTREE_CONTENT_DATA_API:+/$GOVUK_WORKTREE_CONTENT_DATA_API}
 
 services:
   content-data-api-lite: &content-data-api-lite

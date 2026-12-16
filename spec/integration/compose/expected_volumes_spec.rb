@@ -32,7 +32,7 @@ RSpec.describe "Expected volumes" do
 
       it "configures #{service_name} with a tmp volume" do
         expect(service.fetch("volumes", []))
-          .to include("#{project_name}-tmp:/govuk/#{project_name}/tmp")
+          .to include("#{project_name}-tmp:#{ComposeHelper.app_dir(project_name)}/tmp")
       end
     end
   end
@@ -43,7 +43,7 @@ RSpec.describe "Expected volumes" do
                  .each_pair do |service_name, service|
       it "configures #{service_name} with a node modules volume" do
         expect(service.fetch("volumes", []))
-          .to include("#{project_name}-node-modules:/govuk/#{project_name}/node_modules")
+          .to include("#{project_name}-node-modules:#{ComposeHelper.app_dir(project_name)}/node_modules")
       end
     end
   end

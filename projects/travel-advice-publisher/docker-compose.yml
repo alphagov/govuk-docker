@@ -12,9 +12,9 @@ x-travel-advice-publisher: &travel-advice-publisher
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - travel-advice-publisher-tmp:/govuk/travel-advice-publisher/tmp
-    - travel-advice-publisher-node-modules:/govuk/travel-advice-publisher/node_modules
-  working_dir: /govuk/travel-advice-publisher
+    - travel-advice-publisher-tmp:/govuk/travel-advice-publisher${GOVUK_WORKTREE_TRAVEL_ADVICE_PUBLISHER:+/$GOVUK_WORKTREE_TRAVEL_ADVICE_PUBLISHER}/tmp
+    - travel-advice-publisher-node-modules:/govuk/travel-advice-publisher${GOVUK_WORKTREE_TRAVEL_ADVICE_PUBLISHER:+/$GOVUK_WORKTREE_TRAVEL_ADVICE_PUBLISHER}/node_modules
+  working_dir: /govuk/travel-advice-publisher${GOVUK_WORKTREE_TRAVEL_ADVICE_PUBLISHER:+/$GOVUK_WORKTREE_TRAVEL_ADVICE_PUBLISHER}
 
 services:
   travel-advice-publisher-lite:

@@ -34,6 +34,24 @@ alias gdu="govuk-docker-up"
 alias gdbe="govuk-docker-run bundle exec"
 ```
 
+## How to: run an app from a git worktree
+
+The shortcuts also work from a git worktree, so long as the worktree is in the app's `.claude/worktrees` directory (for example `~/govuk/whitehall/.claude/worktrees/my-branch`, which is where Claude Code creates them):
+
+```
+cd ~/govuk/whitehall/.claude/worktrees/my-branch
+govuk-docker-up
+govuk-docker-run bundle exec rake
+```
+
+The only thing that changes is the app's own code: it's run from the worktree instead of the main checkout. Everything else is carried over, so there's no extra setup, and it's the same environment you normally use:
+
+- databases and other data stores, including any data you've replicated into them (so migrations from the branch are applied to those databases, and stay applied after you switch back)
+- installed gems and `node_modules`
+- the app's dependencies, such as Publishing API, which carry on running from their main checkouts
+
+If the branch changes the Gemfile or `package.json`, install the changes in the usual way. Only one of the main checkout and the worktree can be run at a time.
+
 ## How to: work with local gems
 
 Provide a local gem path relative to the location of the Gemfile you're editing:

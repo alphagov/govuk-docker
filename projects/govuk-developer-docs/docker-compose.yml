@@ -9,8 +9,8 @@ x-govuk-developer-docs: &govuk-developer-docs
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - govuk-developer-docs-node-modules:/govuk/govuk-developer-docs/node_modules
-  working_dir: /govuk/govuk-developer-docs
+    - govuk-developer-docs-node-modules:/govuk/govuk-developer-docs${GOVUK_WORKTREE_GOVUK_DEVELOPER_DOCS:+/$GOVUK_WORKTREE_GOVUK_DEVELOPER_DOCS}/node_modules
+  working_dir: /govuk/govuk-developer-docs${GOVUK_WORKTREE_GOVUK_DEVELOPER_DOCS:+/$GOVUK_WORKTREE_GOVUK_DEVELOPER_DOCS}
 
 services:
   govuk-developer-docs-lite:

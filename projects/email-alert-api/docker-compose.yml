@@ -11,8 +11,8 @@ x-email-alert-api: &email-alert-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - email-alert-api-tmp:/govuk/email-alert-api/tmp
-  working_dir: /govuk/email-alert-api
+    - email-alert-api-tmp:/govuk/email-alert-api${GOVUK_WORKTREE_EMAIL_ALERT_API:+/$GOVUK_WORKTREE_EMAIL_ALERT_API}/tmp
+  working_dir: /govuk/email-alert-api${GOVUK_WORKTREE_EMAIL_ALERT_API:+/$GOVUK_WORKTREE_EMAIL_ALERT_API}
 
 services:
   email-alert-api-lite:

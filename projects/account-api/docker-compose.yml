@@ -11,8 +11,8 @@ x-account-api: &account-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - account-api-tmp:/govuk/account-api/tmp
-  working_dir: /govuk/account-api
+    - account-api-tmp:/govuk/account-api${GOVUK_WORKTREE_ACCOUNT_API:+/$GOVUK_WORKTREE_ACCOUNT_API}/tmp
+  working_dir: /govuk/account-api${GOVUK_WORKTREE_ACCOUNT_API:+/$GOVUK_WORKTREE_ACCOUNT_API}
 
 services:
   account-api-lite:
