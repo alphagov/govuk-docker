@@ -10,5 +10,9 @@
 # on top of docker and docker-compose.
 # **************************************************************
 
+# The path below is computed at runtime, so tell shellcheck which file it is.
+# shellcheck source=bin/app_context.sh
+source "$(dirname "$0")/../bin/app_context.sh"
+
 STACK=${1:-app}
-"$(dirname "$0")"/govuk-docker up "$(basename "$(pwd)")-$STACK" "${@:2}"
+"$(dirname "$0")"/govuk-docker up "$APP-$STACK" "${@:2}"

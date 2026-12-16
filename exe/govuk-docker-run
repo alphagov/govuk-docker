@@ -10,4 +10,8 @@
 # on top of docker and docker-compose.
 # **************************************************************
 
-"$(dirname "$0")"/govuk-docker run --rm "$(basename "$(pwd)")-lite" "$@"
+# The path below is computed at runtime, so tell shellcheck which file it is.
+# shellcheck source=bin/app_context.sh
+source "$(dirname "$0")/../bin/app_context.sh"
+
+"$(dirname "$0")"/govuk-docker run --rm "$APP-lite" "$@"
