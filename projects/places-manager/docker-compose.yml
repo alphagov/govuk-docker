@@ -45,7 +45,7 @@ services:
       - "3000"
     command: bin/rails s --restart
     ports:
-      - "12349:12345"
+      - "${GOVUK_DOCKER_BIND_ADDRESS:-127.0.0.1}:12349:12345"
 
   places-manager-app-ports: &places-manager-app
     <<: *places-manager
@@ -68,7 +68,7 @@ services:
       - "3000"
     command: bin/rails s --restart
     ports:
-      - "12349:12345"
+      - "${GOVUK_DOCKER_BIND_ADDRESS:-127.0.0.1}:12349:12345"
     extra_hosts:
       "content-store": host-gateway
       "locations-api": host-gateway

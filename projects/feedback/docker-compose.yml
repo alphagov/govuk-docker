@@ -41,7 +41,7 @@ services:
       - "3000"
     command: bin/rails s --restart
     ports:
-      - "12348:12345"
+      - "${GOVUK_DOCKER_BIND_ADDRESS:-127.0.0.1}:12348:12345"
 
   feedback-app-live:
     <<: *feedback-app

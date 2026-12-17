@@ -21,7 +21,7 @@ services:
   govuk_publishing_components-jasmine:
     <<: *govuk_publishing_components
     ports:
-      - "8888:8888"
+      - "${GOVUK_DOCKER_BIND_ADDRESS:-127.0.0.1}:8888:8888"
     command: bundle exec rake app:jasmine
 
   govuk_publishing_components-app:
