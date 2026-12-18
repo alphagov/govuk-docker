@@ -47,7 +47,7 @@ services:
       - "3000"
     command: bin/dev
     ports:
-      - "12347:12345"
+      - "${GOVUK_DOCKER_BIND_ADDRESS:-127.0.0.1}:12347:12345"
 
   finder-frontend-app-live:
     <<: *finder-frontend-app

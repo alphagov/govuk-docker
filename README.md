@@ -106,6 +106,16 @@ Variations on the `app` stack are allowed where necessary such as:
 
 Some `app` stacks also depend on a `worker` stack, to run asynchronous tasks [[example](https://github.com/alphagov/govuk-docker/blob/5c1d2e399a5f707229421ede44100e7820192dde/projects/collections-publisher/docker-compose.yml)].
 
+### Network access
+
+Published ports (the proxy on port 80, app ports, and the data stores) are bound to `127.0.0.1` by default, so they are only reachable from the machine running Docker. To reach them from other devices on your network, set `GOVUK_DOCKER_BIND_ADDRESS` before running a stack:
+
+```
+GOVUK_DOCKER_BIND_ADDRESS=0.0.0.0 govuk-docker-up
+```
+
+Only do this on a network you trust. Mongo, OpenSearch and Redis have no authentication.
+
 ## Resources
 
 - [Troubleshooting guidance](docs/troubleshooting.md)

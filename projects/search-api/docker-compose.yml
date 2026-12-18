@@ -64,4 +64,4 @@ services:
   search-api-redis:
     image: redis
     ports:
-      - "6379:6379"
+      - "${GOVUK_DOCKER_BIND_ADDRESS:-127.0.0.1}:6379:6379"
