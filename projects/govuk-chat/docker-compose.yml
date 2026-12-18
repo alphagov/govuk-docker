@@ -12,9 +12,9 @@ x-govuk-chat: &govuk-chat
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - govuk-chat-tmp:/govuk/govuk-chat/tmp
-    - govuk-chat-node-modules:/govuk/govuk-chat/node_modules
-  working_dir: /govuk/govuk-chat
+    - govuk-chat-tmp:/govuk/govuk-chat${GOVUK_WORKTREE_GOVUK_CHAT:+/$GOVUK_WORKTREE_GOVUK_CHAT}/tmp
+    - govuk-chat-node-modules:/govuk/govuk-chat${GOVUK_WORKTREE_GOVUK_CHAT:+/$GOVUK_WORKTREE_GOVUK_CHAT}/node_modules
+  working_dir: /govuk/govuk-chat${GOVUK_WORKTREE_GOVUK_CHAT:+/$GOVUK_WORKTREE_GOVUK_CHAT}
 
 services:
   govuk-chat-lite:

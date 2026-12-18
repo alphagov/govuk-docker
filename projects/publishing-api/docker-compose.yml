@@ -11,8 +11,8 @@ x-publishing-api: &publishing-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - publishing-api-tmp:/govuk/publishing-api/tmp
-  working_dir: /govuk/publishing-api
+    - publishing-api-tmp:/govuk/publishing-api${GOVUK_WORKTREE_PUBLISHING_API:+/$GOVUK_WORKTREE_PUBLISHING_API}/tmp
+  working_dir: /govuk/publishing-api${GOVUK_WORKTREE_PUBLISHING_API:+/$GOVUK_WORKTREE_PUBLISHING_API}
 
 services:
   publishing-api-lite:

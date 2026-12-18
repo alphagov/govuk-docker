@@ -11,8 +11,8 @@ x-govspeak-preview: &govspeak-preview
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - govspeak-preview-tmp:/govuk/govspeak-preview/tmp
-  working_dir: /govuk/govspeak-preview
+    - govspeak-preview-tmp:/govuk/govspeak-preview${GOVUK_WORKTREE_GOVSPEAK_PREVIEW:+/$GOVUK_WORKTREE_GOVSPEAK_PREVIEW}/tmp
+  working_dir: /govuk/govspeak-preview${GOVUK_WORKTREE_GOVSPEAK_PREVIEW:+/$GOVUK_WORKTREE_GOVSPEAK_PREVIEW}
 
 services:
   govspeak-preview-lite:

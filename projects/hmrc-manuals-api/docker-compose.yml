@@ -11,8 +11,8 @@ x-hmrc-manuals-api: &hmrc-manuals-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - hmrc-manuals-api-tmp:/govuk/hmrc-manuals-api/tmp
-  working_dir: /govuk/hmrc-manuals-api
+    - hmrc-manuals-api-tmp:/govuk/hmrc-manuals-api${GOVUK_WORKTREE_HMRC_MANUALS_API:+/$GOVUK_WORKTREE_HMRC_MANUALS_API}/tmp
+  working_dir: /govuk/hmrc-manuals-api${GOVUK_WORKTREE_HMRC_MANUALS_API:+/$GOVUK_WORKTREE_HMRC_MANUALS_API}
 
 services:
   hmrc-manuals-api-lite:

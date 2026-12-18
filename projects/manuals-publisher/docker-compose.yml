@@ -12,9 +12,9 @@ x-manuals-publisher: &manuals-publisher
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - manuals-publisher-tmp:/govuk/manuals-publisher/tmp
-    - manuals-publisher-node-modules:/govuk/manuals-publisher/node_modules
-  working_dir: /govuk/manuals-publisher
+    - manuals-publisher-tmp:/govuk/manuals-publisher${GOVUK_WORKTREE_MANUALS_PUBLISHER:+/$GOVUK_WORKTREE_MANUALS_PUBLISHER}/tmp
+    - manuals-publisher-node-modules:/govuk/manuals-publisher${GOVUK_WORKTREE_MANUALS_PUBLISHER:+/$GOVUK_WORKTREE_MANUALS_PUBLISHER}/node_modules
+  working_dir: /govuk/manuals-publisher${GOVUK_WORKTREE_MANUALS_PUBLISHER:+/$GOVUK_WORKTREE_MANUALS_PUBLISHER}
 
 services:
   manuals-publisher-lite:

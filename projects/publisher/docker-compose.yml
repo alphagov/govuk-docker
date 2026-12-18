@@ -12,9 +12,9 @@ x-publisher: &publisher
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - publisher-tmp:/govuk/publisher/tmp
-    - publisher-node-modules:/govuk/publisher/node_modules
-  working_dir: /govuk/publisher
+    - publisher-tmp:/govuk/publisher${GOVUK_WORKTREE_PUBLISHER:+/$GOVUK_WORKTREE_PUBLISHER}/tmp
+    - publisher-node-modules:/govuk/publisher${GOVUK_WORKTREE_PUBLISHER:+/$GOVUK_WORKTREE_PUBLISHER}/node_modules
+  working_dir: /govuk/publisher${GOVUK_WORKTREE_PUBLISHER:+/$GOVUK_WORKTREE_PUBLISHER}
 
 services:
   publisher-lite:

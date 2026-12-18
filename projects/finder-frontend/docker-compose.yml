@@ -13,9 +13,9 @@ x-finder-frontend: &finder-frontend
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - finder-frontend-tmp:/govuk/finder-frontend/tmp
-    - finder-frontend-node-modules:/govuk/finder-frontend/node_modules
-  working_dir: /govuk/finder-frontend
+    - finder-frontend-tmp:/govuk/finder-frontend${GOVUK_WORKTREE_FINDER_FRONTEND:+/$GOVUK_WORKTREE_FINDER_FRONTEND}/tmp
+    - finder-frontend-node-modules:/govuk/finder-frontend${GOVUK_WORKTREE_FINDER_FRONTEND:+/$GOVUK_WORKTREE_FINDER_FRONTEND}/node_modules
+  working_dir: /govuk/finder-frontend${GOVUK_WORKTREE_FINDER_FRONTEND:+/$GOVUK_WORKTREE_FINDER_FRONTEND}
 
 services:
   finder-frontend-lite:

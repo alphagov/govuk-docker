@@ -12,9 +12,9 @@ x-smart-answers: &smart-answers
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - smart-answers-tmp:/govuk/smart-answers/tmp
-    - smart-answers-node-modules:/govuk/smart-answers/node_modules
-  working_dir: /govuk/smart-answers
+    - smart-answers-tmp:/govuk/smart-answers${GOVUK_WORKTREE_SMART_ANSWERS:+/$GOVUK_WORKTREE_SMART_ANSWERS}/tmp
+    - smart-answers-node-modules:/govuk/smart-answers${GOVUK_WORKTREE_SMART_ANSWERS:+/$GOVUK_WORKTREE_SMART_ANSWERS}/node_modules
+  working_dir: /govuk/smart-answers${GOVUK_WORKTREE_SMART_ANSWERS:+/$GOVUK_WORKTREE_SMART_ANSWERS}
 
 services:
   smart-answers-lite:

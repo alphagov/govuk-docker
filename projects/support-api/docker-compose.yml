@@ -11,8 +11,8 @@ x-support-api: &support-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - support-api-tmp:/govuk/support-api/tmp
-  working_dir: /govuk/support-api
+    - support-api-tmp:/govuk/support-api${GOVUK_WORKTREE_SUPPORT_API:+/$GOVUK_WORKTREE_SUPPORT_API}/tmp
+  working_dir: /govuk/support-api${GOVUK_WORKTREE_SUPPORT_API:+/$GOVUK_WORKTREE_SUPPORT_API}
 
 services:
   support-api-lite:

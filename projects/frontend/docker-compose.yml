@@ -12,9 +12,9 @@ x-frontend: &frontend
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - frontend-tmp:/govuk/frontend/tmp
-    - frontend-node-modules:/govuk/frontend/node_modules
-  working_dir: /govuk/frontend
+    - frontend-tmp:/govuk/frontend${GOVUK_WORKTREE_FRONTEND:+/$GOVUK_WORKTREE_FRONTEND}/tmp
+    - frontend-node-modules:/govuk/frontend${GOVUK_WORKTREE_FRONTEND:+/$GOVUK_WORKTREE_FRONTEND}/node_modules
+  working_dir: /govuk/frontend${GOVUK_WORKTREE_FRONTEND:+/$GOVUK_WORKTREE_FRONTEND}
 
 services:
   frontend-lite:

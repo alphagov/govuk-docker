@@ -11,8 +11,8 @@ x-transition: &transition
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - transition-tmp:/govuk/transition/tmp
-  working_dir: /govuk/transition
+    - transition-tmp:/govuk/transition${GOVUK_WORKTREE_TRANSITION:+/$GOVUK_WORKTREE_TRANSITION}/tmp
+  working_dir: /govuk/transition${GOVUK_WORKTREE_TRANSITION:+/$GOVUK_WORKTREE_TRANSITION}
 
 services:
   transition-lite:

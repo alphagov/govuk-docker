@@ -12,9 +12,9 @@ x-content-data-admin: &content-data-admin
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - content-data-admin-tmp:/govuk/content-data-admin/tmp
-    - content-data-admin-node-modules:/govuk/content-data-admin/node_modules
-  working_dir: /govuk/content-data-admin
+    - content-data-admin-tmp:/govuk/content-data-admin${GOVUK_WORKTREE_CONTENT_DATA_ADMIN:+/$GOVUK_WORKTREE_CONTENT_DATA_ADMIN}/tmp
+    - content-data-admin-node-modules:/govuk/content-data-admin${GOVUK_WORKTREE_CONTENT_DATA_ADMIN:+/$GOVUK_WORKTREE_CONTENT_DATA_ADMIN}/node_modules
+  working_dir: /govuk/content-data-admin${GOVUK_WORKTREE_CONTENT_DATA_ADMIN:+/$GOVUK_WORKTREE_CONTENT_DATA_ADMIN}
 
 services:
   content-data-admin-lite:

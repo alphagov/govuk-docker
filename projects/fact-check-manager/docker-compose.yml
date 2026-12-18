@@ -12,9 +12,9 @@ x-fact-check-manager: &fact-check-manager
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - fact-check-manager-tmp:/govuk/fact-check-manager/tmp
-    - fact-check-manager-node-modules:/govuk/fact-check-manager/node_modules
-  working_dir: /govuk/fact-check-manager
+    - fact-check-manager-tmp:/govuk/fact-check-manager${GOVUK_WORKTREE_FACT_CHECK_MANAGER:+/$GOVUK_WORKTREE_FACT_CHECK_MANAGER}/tmp
+    - fact-check-manager-node-modules:/govuk/fact-check-manager${GOVUK_WORKTREE_FACT_CHECK_MANAGER:+/$GOVUK_WORKTREE_FACT_CHECK_MANAGER}/node_modules
+  working_dir: /govuk/fact-check-manager${GOVUK_WORKTREE_FACT_CHECK_MANAGER:+/$GOVUK_WORKTREE_FACT_CHECK_MANAGER}
 
 services:
   fact-check-manager-lite:

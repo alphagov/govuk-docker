@@ -12,9 +12,9 @@ x-collections: &collections
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - collections-tmp:/govuk/collections/tmp
-    - collections-node-modules:/govuk/collections/node_modules
-  working_dir: /govuk/collections
+    - collections-tmp:/govuk/collections${GOVUK_WORKTREE_COLLECTIONS:+/$GOVUK_WORKTREE_COLLECTIONS}/tmp
+    - collections-node-modules:/govuk/collections${GOVUK_WORKTREE_COLLECTIONS:+/$GOVUK_WORKTREE_COLLECTIONS}/node_modules
+  working_dir: /govuk/collections${GOVUK_WORKTREE_COLLECTIONS:+/$GOVUK_WORKTREE_COLLECTIONS}
 
 services:
   collections-lite:

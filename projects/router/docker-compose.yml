@@ -5,7 +5,7 @@ x-router: &router
   image: router
   volumes:
     - go:/go
-    - ${GOVUK_ROOT_DIR:-~/govuk}/router:/go/src/github.com/alphagov/router:delegated
+    - ${GOVUK_ROOT_DIR:-~/govuk}/router${GOVUK_WORKTREE_ROUTER:+/$GOVUK_WORKTREE_ROUTER}:/go/src/github.com/alphagov/router:delegated
     - root-home:/root
   working_dir: /go/src/github.com/alphagov/router
 

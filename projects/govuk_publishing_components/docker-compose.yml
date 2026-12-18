@@ -10,9 +10,9 @@ x-govuk_publishing_components: &govuk_publishing_components
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - govuk_publishing_components-tmp:/govuk/govuk_publishing_components/spec/dummy/tmp
-    - govuk_publishing_components-node-modules:/govuk/govuk_publishing_components/node_modules
-  working_dir: /govuk/govuk_publishing_components
+    - govuk_publishing_components-tmp:/govuk/govuk_publishing_components${GOVUK_WORKTREE_GOVUK_PUBLISHING_COMPONENTS:+/$GOVUK_WORKTREE_GOVUK_PUBLISHING_COMPONENTS}/spec/dummy/tmp
+    - govuk_publishing_components-node-modules:/govuk/govuk_publishing_components${GOVUK_WORKTREE_GOVUK_PUBLISHING_COMPONENTS:+/$GOVUK_WORKTREE_GOVUK_PUBLISHING_COMPONENTS}/node_modules
+  working_dir: /govuk/govuk_publishing_components${GOVUK_WORKTREE_GOVUK_PUBLISHING_COMPONENTS:+/$GOVUK_WORKTREE_GOVUK_PUBLISHING_COMPONENTS}
 
 services:
   govuk_publishing_components-lite:

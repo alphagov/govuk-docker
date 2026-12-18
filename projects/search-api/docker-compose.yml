@@ -8,7 +8,7 @@ x-search-api: &search-api
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-  working_dir: /govuk/search-api
+  working_dir: /govuk/search-api${GOVUK_WORKTREE_SEARCH_API:+/$GOVUK_WORKTREE_SEARCH_API}
   environment:
     RABBITMQ_URL: amqp://guest:guest@rabbitmq
     REDIS_URL: redis://search-api-redis

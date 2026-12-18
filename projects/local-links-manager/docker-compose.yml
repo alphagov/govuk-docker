@@ -12,9 +12,9 @@ x-local-links-manager: &local-links-manager
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - local-links-manager-tmp:/govuk/local-links-manager/tmp
-    - local-links-manager-node-modules:/govuk/local-links-manager/node_modules
-  working_dir: /govuk/local-links-manager
+    - local-links-manager-tmp:/govuk/local-links-manager${GOVUK_WORKTREE_LOCAL_LINKS_MANAGER:+/$GOVUK_WORKTREE_LOCAL_LINKS_MANAGER}/tmp
+    - local-links-manager-node-modules:/govuk/local-links-manager${GOVUK_WORKTREE_LOCAL_LINKS_MANAGER:+/$GOVUK_WORKTREE_LOCAL_LINKS_MANAGER}/node_modules
+  working_dir: /govuk/local-links-manager${GOVUK_WORKTREE_LOCAL_LINKS_MANAGER:+/$GOVUK_WORKTREE_LOCAL_LINKS_MANAGER}
 
 services:
   local-links-manager-lite:

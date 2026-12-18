@@ -10,27 +10,27 @@ x-generic-ruby-library: &generic-ruby-library
 services:
   gds-api-adapters-lite:
     <<: *generic-ruby-library
-    working_dir: /govuk/gds-api-adapters
+    working_dir: /govuk/gds-api-adapters${GOVUK_WORKTREE_GDS_API_ADAPTERS:+/$GOVUK_WORKTREE_GDS_API_ADAPTERS}
 
   govspeak-lite:
     <<: *generic-ruby-library
-    working_dir: /govuk/govspeak
+    working_dir: /govuk/govspeak${GOVUK_WORKTREE_GOVSPEAK:+/$GOVUK_WORKTREE_GOVSPEAK}
 
   govuk_app_config-lite:
     <<: *generic-ruby-library
-    working_dir: /govuk/govuk_app_config
+    working_dir: /govuk/govuk_app_config${GOVUK_WORKTREE_GOVUK_APP_CONFIG:+/$GOVUK_WORKTREE_GOVUK_APP_CONFIG}
 
   govuk-docker-lite:
     <<: *generic-ruby-library
-    working_dir: /govuk/govuk-docker
+    working_dir: /govuk/govuk-docker${GOVUK_WORKTREE_GOVUK_DOCKER:+/$GOVUK_WORKTREE_GOVUK_DOCKER}
 
   plek-lite:
     <<: *generic-ruby-library
-    working_dir: /govuk/plek
+    working_dir: /govuk/plek${GOVUK_WORKTREE_PLEK:+/$GOVUK_WORKTREE_PLEK}
 
   smokey-lite:
     <<: *generic-ruby-library
-    working_dir: /govuk/smokey
+    working_dir: /govuk/smokey${GOVUK_WORKTREE_SMOKEY:+/$GOVUK_WORKTREE_SMOKEY}
     environment:
       NO_SANDBOX: "true"
     shm_size: 512mb

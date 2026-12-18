@@ -13,10 +13,10 @@ x-whitehall: &whitehall
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - whitehall-tmp:/govuk/whitehall/tmp
-    - whitehall-node-modules:/govuk/whitehall/node_modules
-    - carrierwave-tmp:/govuk/whitehall/carrierwave-tmp
-  working_dir: /govuk/whitehall
+    - whitehall-tmp:/govuk/whitehall${GOVUK_WORKTREE_WHITEHALL:+/$GOVUK_WORKTREE_WHITEHALL}/tmp
+    - whitehall-node-modules:/govuk/whitehall${GOVUK_WORKTREE_WHITEHALL:+/$GOVUK_WORKTREE_WHITEHALL}/node_modules
+    - carrierwave-tmp:/govuk/whitehall${GOVUK_WORKTREE_WHITEHALL:+/$GOVUK_WORKTREE_WHITEHALL}/carrierwave-tmp
+  working_dir: /govuk/whitehall${GOVUK_WORKTREE_WHITEHALL:+/$GOVUK_WORKTREE_WHITEHALL}
   # Mount /tmp as a tmpfs volume. This is a workaround until docker/for-linux#1015 is resolved.
   # See alphagov/govuk-docker#537 for more info.
   tmpfs: /tmp:exec

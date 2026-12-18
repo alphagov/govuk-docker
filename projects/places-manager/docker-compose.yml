@@ -11,8 +11,8 @@ x-places-manager: &places-manager
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - places-manager-tmp:/govuk/places-manager/tmp
-  working_dir: /govuk/places-manager
+    - places-manager-tmp:/govuk/places-manager${GOVUK_WORKTREE_PLACES_MANAGER:+/$GOVUK_WORKTREE_PLACES_MANAGER}/tmp
+  working_dir: /govuk/places-manager${GOVUK_WORKTREE_PLACES_MANAGER:+/$GOVUK_WORKTREE_PLACES_MANAGER}
 
 services:
   places-manager-lite:

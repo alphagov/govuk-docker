@@ -12,9 +12,9 @@ x-datagovuk_find: &datagovuk_find
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - datagovuk_find-node-modules:/govuk/datagovuk_find/node_modules
-    - datagovuk_find-tmp:/govuk/datagovuk_find/tmp
-  working_dir: /govuk/datagovuk_find
+    - datagovuk_find-node-modules:/govuk/datagovuk_find${GOVUK_WORKTREE_DATAGOVUK_FIND:+/$GOVUK_WORKTREE_DATAGOVUK_FIND}/node_modules
+    - datagovuk_find-tmp:/govuk/datagovuk_find${GOVUK_WORKTREE_DATAGOVUK_FIND:+/$GOVUK_WORKTREE_DATAGOVUK_FIND}/tmp
+  working_dir: /govuk/datagovuk_find${GOVUK_WORKTREE_DATAGOVUK_FIND:+/$GOVUK_WORKTREE_DATAGOVUK_FIND}
 
 services:
   datagovuk_find-lite:

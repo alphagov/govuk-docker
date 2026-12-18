@@ -11,8 +11,8 @@ x-content-store: &content-store
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - content-store-tmp:/govuk/content-store/tmp
-  working_dir: /govuk/content-store
+    - content-store-tmp:/govuk/content-store${GOVUK_WORKTREE_CONTENT_STORE:+/$GOVUK_WORKTREE_CONTENT_STORE}/tmp
+  working_dir: /govuk/content-store${GOVUK_WORKTREE_CONTENT_STORE:+/$GOVUK_WORKTREE_CONTENT_STORE}
 
 services:
   content-store-lite:

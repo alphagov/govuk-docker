@@ -12,9 +12,9 @@ x-email-alert-frontend: &email-alert-frontend
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - email-alert-frontend-tmp:/govuk/email-alert-frontend/tmp
-    - email-alert-frontend-node-modules:/govuk/email-alert-frontend/node_modules
-  working_dir: /govuk/email-alert-frontend
+    - email-alert-frontend-tmp:/govuk/email-alert-frontend${GOVUK_WORKTREE_EMAIL_ALERT_FRONTEND:+/$GOVUK_WORKTREE_EMAIL_ALERT_FRONTEND}/tmp
+    - email-alert-frontend-node-modules:/govuk/email-alert-frontend${GOVUK_WORKTREE_EMAIL_ALERT_FRONTEND:+/$GOVUK_WORKTREE_EMAIL_ALERT_FRONTEND}/node_modules
+  working_dir: /govuk/email-alert-frontend${GOVUK_WORKTREE_EMAIL_ALERT_FRONTEND:+/$GOVUK_WORKTREE_EMAIL_ALERT_FRONTEND}
 
 services:
   email-alert-frontend-lite:

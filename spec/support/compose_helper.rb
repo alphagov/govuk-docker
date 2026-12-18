@@ -23,6 +23,15 @@ module ComposeHelper
                           .reduce({}) { |memo, config| memo.merge(config) }
   end
 
+  def self.app_dir(app_name)
+    "/govuk/#{app_name}#{worktree_suffix(app_name)}"
+  end
+
+  def self.worktree_suffix(app_name)
+    var = "GOVUK_WORKTREE_#{app_name.upcase.gsub(/[^A-Z0-9]/, '_')}"
+    "${#{var}:+/$#{var}}"
+  end
+
   def self.services(name)
     filename = File.join("projects", name, "docker-compose.yml")
     YAML.load_file(filename, aliases: true)["services"]

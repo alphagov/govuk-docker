@@ -12,9 +12,9 @@ x-specialist-publisher: &specialist-publisher
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - specialist-publisher-tmp:/govuk/specialist-publisher/tmp
-    - specialist-publisher-node-modules:/govuk/specialist-publisher/node_modules
-  working_dir: /govuk/specialist-publisher
+    - specialist-publisher-tmp:/govuk/specialist-publisher${GOVUK_WORKTREE_SPECIALIST_PUBLISHER:+/$GOVUK_WORKTREE_SPECIALIST_PUBLISHER}/tmp
+    - specialist-publisher-node-modules:/govuk/specialist-publisher${GOVUK_WORKTREE_SPECIALIST_PUBLISHER:+/$GOVUK_WORKTREE_SPECIALIST_PUBLISHER}/node_modules
+  working_dir: /govuk/specialist-publisher${GOVUK_WORKTREE_SPECIALIST_PUBLISHER:+/$GOVUK_WORKTREE_SPECIALIST_PUBLISHER}
 
 services:
   specialist-publisher-lite:

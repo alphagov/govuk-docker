@@ -12,12 +12,12 @@ x-search-admin: &search-admin-base
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - search-admin-tmp:/govuk/search-admin/tmp
-    - search-admin-node-modules:/govuk/search-admin/node_modules
+    - search-admin-tmp:/govuk/search-admin${GOVUK_WORKTREE_SEARCH_ADMIN:+/$GOVUK_WORKTREE_SEARCH_ADMIN}/tmp
+    - search-admin-node-modules:/govuk/search-admin${GOVUK_WORKTREE_SEARCH_ADMIN:+/$GOVUK_WORKTREE_SEARCH_ADMIN}/node_modules
     # Mount the host's gcloud config directory into the container so that the app can use
     # Application Default Credentials (required to use Discovery Engine locally)
     - "~/.config/gcloud:/root/.config/gcloud:delegated"
-  working_dir: /govuk/search-admin
+  working_dir: /govuk/search-admin${GOVUK_WORKTREE_SEARCH_ADMIN:+/$GOVUK_WORKTREE_SEARCH_ADMIN}
 
 services:
   search-admin-lite:

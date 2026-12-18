@@ -12,9 +12,9 @@ x-collections-publisher: &collections-publisher
   volumes:
     - ${GOVUK_ROOT_DIR:-~/govuk}:/govuk:delegated
     - root-home:/root
-    - collections-publisher-tmp:/govuk/collections-publisher/tmp
-    - collections-publisher-node-modules:/govuk/collections-publisher/node_modules
-  working_dir: /govuk/collections-publisher
+    - collections-publisher-tmp:/govuk/collections-publisher${GOVUK_WORKTREE_COLLECTIONS_PUBLISHER:+/$GOVUK_WORKTREE_COLLECTIONS_PUBLISHER}/tmp
+    - collections-publisher-node-modules:/govuk/collections-publisher${GOVUK_WORKTREE_COLLECTIONS_PUBLISHER:+/$GOVUK_WORKTREE_COLLECTIONS_PUBLISHER}/node_modules
+  working_dir: /govuk/collections-publisher${GOVUK_WORKTREE_COLLECTIONS_PUBLISHER:+/$GOVUK_WORKTREE_COLLECTIONS_PUBLISHER}
 
 services:
   collections-publisher-lite:
